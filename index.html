@@ -785,69 +785,78 @@
       margin-bottom: 18px;
     }
 
-    /* --- QR Code container --- */
-    .qr-placeholder-box {
+    /* --- Landing page destination card (replaces QR code) --- */
+    .landing-destination-box {
       background: var(--ilec-secondary);
       border: 2px dashed var(--ilec-primary);
       border-radius: 12px;
-      padding: 24px 20px;
+      padding: 28px 24px;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       min-height: 200px;
-      transition: background 0.2s, border-color 0.2s;
+      transition: background 0.2s, border-color 0.2s, transform 0.2s;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
     }
 
-    .qr-placeholder-box:hover {
+    .landing-destination-box:hover {
       background: #f0dbb8;
       border-color: #165f5c;
+      transform: translateY(-3px);
     }
 
-    /* QR image styling */
-    .qr-image {
-      width: 160px;
-      height: 160px;
-      object-fit: contain;
-      border-radius: 8px;
-      background: #fff;
-      padding: 8px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-      display: block;
-    }
-
-    .qr-image-fallback {
-      width: 160px;
-      height: 160px;
+    .landing-destination-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: rgba(30, 120, 117, 0.12);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: var(--font-sans);
-      font-weight: 700;
-      font-size: 12px;
       color: var(--ilec-primary);
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      border: 2px solid var(--ilec-primary);
-      padding: 8px 14px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.7);
-      text-align: center;
-      line-height: 1.4;
+      margin-bottom: 14px;
+      transition: background 0.2s;
     }
 
-    .qr-label {
+    .landing-destination-box:hover .landing-destination-icon {
+      background: rgba(30, 120, 117, 0.2);
+    }
+
+    .landing-destination-url {
       font-size: 13px;
       color: var(--ilec-primary);
       font-weight: 700;
-      margin-top: 12px;
+      margin-bottom: 6px;
+      word-break: break-all;
+      line-height: 1.4;
     }
 
-    .qr-sub {
+    .landing-destination-label {
       font-size: 11px;
       color: var(--text-muted);
       margin-top: 4px;
+    }
+
+    .landing-destination-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ilec-primary);
+      margin-top: 14px;
+      padding: 8px 16px;
+      background: rgba(30, 120, 117, 0.1);
+      border-radius: 20px;
+      transition: background 0.2s;
+    }
+
+    .landing-destination-box:hover .landing-destination-cta {
+      background: rgba(30, 120, 117, 0.2);
     }
 
     /* ===== RESEARCH SECTION ===== */
@@ -1420,6 +1429,213 @@
     }
 
     /* ============================================================ */
+    /* ===== BEYOND THE CLASSROOM SECTION ===== */
+    /* ============================================================ */
+
+    .beyond-grid {
+      display: grid;
+      gap: 32px;
+    }
+
+    .beyond-category-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .beyond-category-header i {
+      color: var(--accent-orange);
+    }
+
+    .beyond-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .beyond-card {
+      background: var(--bg-light);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .beyond-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .beyond-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .beyond-card h4 {
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--text-dark);
+      margin: 0;
+      flex: 1;
+    }
+
+    .status-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 12px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .status-awarded {
+      background: #fff3e0;
+      color: #b45f06;
+      border: 1px solid rgba(239, 142, 1, 0.3);
+    }
+
+    .status-selected {
+      background: rgba(0, 56, 189, 0.08);
+      color: var(--accent-blue);
+      border: 1px solid rgba(0, 56, 189, 0.2);
+    }
+
+    .status-accepted {
+      background: #e8f5e9;
+      color: #2e7d32;
+      border: 1px solid rgba(46, 125, 50, 0.25);
+    }
+
+    .status-participant {
+      background: rgba(119, 119, 119, 0.1);
+      color: var(--text-muted);
+      border: 1px solid rgba(119, 119, 119, 0.25);
+    }
+
+    .status-completed {
+      background: rgba(30, 120, 117, 0.1);
+      color: var(--ilec-primary);
+      border: 1px solid rgba(30, 120, 117, 0.25);
+    }
+
+    .status-upcoming {
+      background: #fff8e1;
+      color: #b8860b;
+      border: 1px solid rgba(184, 134, 11, 0.3);
+    }
+
+    .status-in-progress {
+      background: #f3e5f5;
+      color: #7b1fa2;
+      border: 1px solid rgba(123, 31, 162, 0.25);
+    }
+
+    .beyond-card .involvement {
+      font-size: 13px;
+      color: var(--text-dark);
+      font-weight: 500;
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+
+    .beyond-card .description {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 0;
+      flex: 1;
+    }
+
+    .beyond-card .project-mention {
+      font-size: 11px;
+      color: var(--accent-blue);
+      font-weight: 600;
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* ===== RESEARCH HIGHLIGHT (inside Beyond) ===== */
+    .research-highlight-box {
+      background: linear-gradient(135deg, #f0f4ff 0%, #e8eefc 100%);
+      border: 1px solid rgba(0, 56, 189, 0.15);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-top: 18px;
+    }
+
+    .research-highlight-box h4 {
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+
+    .research-highlight-box .abstract-id {
+      font-size: 11px;
+      color: var(--accent-orange);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .research-highlight-box p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 0;
+    }
+
+    /* ===== EXPLORING OPPORTUNITIES (private / not public) ===== */
+    .exploring-opportunities-note {
+      background: rgba(239, 142, 1, 0.05);
+      border: 1px dashed rgba(239, 142, 1, 0.35);
+      border-radius: 10px;
+      padding: 18px 22px;
+      margin-top: 16px;
+    }
+
+    .exploring-opportunities-note p {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .exploring-opportunities-note ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .exploring-opportunities-note ul li {
+      font-size: 11px;
+      background: rgba(255,255,255,0.7);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 4px 12px;
+      color: var(--text-muted);
+    }
+
+    /* ============================================================ */
     /* ===== RESPONSIVE BREAKPOINTS ===== */
     /* ============================================================ */
 
@@ -1508,6 +1724,10 @@
       .exploring-grid {
         grid-template-columns: 1fr 1fr;
       }
+
+      .beyond-cards {
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      }
     }
 
     @media (max-width: 768px) {
@@ -1571,10 +1791,9 @@
         font-size: 1.6rem;
       }
 
-      .qr-image,
-      .qr-image-fallback {
-        width: 130px;
-        height: 130px;
+      .landing-destination-box {
+        min-height: 160px;
+        padding: 18px 14px;
       }
 
       .recognition-box {
@@ -1619,6 +1838,23 @@
       .team-member {
         font-size: 11px;
         padding: 5px 12px;
+      }
+
+      .beyond-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .beyond-card {
+        padding: 18px 20px;
+      }
+
+      .beyond-card-top {
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .research-highlight-box {
+        padding: 18px 20px;
       }
     }
 
@@ -1681,15 +1917,26 @@
         padding-left: 14px;
       }
 
-      .qr-placeholder-box {
-        min-height: 160px;
-        padding: 18px 12px;
+      .landing-destination-box {
+        min-height: 140px;
+        padding: 16px 12px;
       }
 
-      .qr-image,
-      .qr-image-fallback {
-        width: 110px;
-        height: 110px;
+      .landing-destination-url {
+        font-size: 11px;
+      }
+
+      .beyond-card {
+        padding: 16px;
+      }
+
+      .beyond-card h4 {
+        font-size: 14px;
+      }
+
+      .status-badge {
+        font-size: 9px;
+        padding: 2px 8px;
       }
     }
   </style>
@@ -1712,6 +1959,7 @@
           <li><a href="#skills">Skills</a></li>
           <li><a href="#projects">Projects</a></li>
           <li><a href="#research">Research</a></li>
+          <li><a href="#beyond">Beyond</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
 
@@ -1726,6 +1974,7 @@
         <a href="#skills" class="mobile-link">Skills</a>
         <a href="#projects" class="mobile-link">Projects</a>
         <a href="#research" class="mobile-link">Research</a>
+        <a href="#beyond" class="mobile-link">Beyond</a>
         <a href="#contact" class="mobile-link">Contact</a>
       </nav>
     </div>
@@ -2074,8 +2323,8 @@
             </div>
 
             <div class="project-links">
-              <a href="https://www.instagram.com/ilec.bn/" target="_blank"><i data-lucide="instagram" size="14"></i> Instagram</a>
-              <a href="https://www.threads.net/@ilec.bn" target="_blank"><i data-lucide="message-circle" size="14"></i> Threads</a>
+              <a href="https://www.instagram.com/ilec.bn/" target="_blank" rel="noopener"><i data-lucide="instagram" size="14"></i> Instagram</a>
+              <a href="https://www.threads.net/@ilec.bn" target="_blank" rel="noopener"><i data-lucide="message-circle" size="14"></i> Threads</a>
             </div>
 
             <button class="btn btn-ilec btn-sm modal-trigger" style="margin-top: 18px;" data-modal="ilec">
@@ -2103,28 +2352,26 @@
               helps shape the next version.
             </p>
             <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px;">
-              <a href="https://talktoilec.base44.app/" class="btn btn-ilec" id="tryIlecBtn">
+              <a href="https://ilec-landing-page.talktoilec.workers.dev/" class="btn btn-ilec" id="tryIlecBtn" target="_blank" rel="noopener">
                 Try i.lec <i data-lucide="external-link" size="16"></i>
               </a>
               <span style="font-size: 12px; color: var(--text-muted); display: flex; align-items: center;">
-                Destination configurable
+                Opens in a new tab
               </span>
             </div>
           </div>
-          <div class="qr-placeholder-box">
-            <img
-              src="img/qr-code.png"
-              alt="QR code to try i.lec"
-              class="qr-image"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-            />
-            <div class="qr-image-fallback" style="display: none;">
-              [ QR CODE PLACEHOLDER ]<br />
-              <span style="font-weight: 400; font-size: 10px; text-transform: none; letter-spacing: 0;">Add img/qr-code.png</span>
+
+          <!-- Landing page destination card (replaces QR code) -->
+          <a href="https://ilec-landing-page.talktoilec.workers.dev/" target="_blank" rel="noopener" class="landing-destination-box">
+            <div class="landing-destination-icon">
+              <i data-lucide="external-link" size="28"></i>
             </div>
-            <div class="qr-label">Scan to try i.lec</div>
-            <div class="qr-sub">Your feedback helps shape the next version.</div>
-          </div>
+            <div class="landing-destination-url">ilec-landing-page.talktoilec.workers.dev</div>
+            <div class="landing-destination-label">i.lec Early-Stage Experience</div>
+            <div class="landing-destination-cta">
+              Navigate to Landing Page <i data-lucide="arrow-up-right" size="14"></i>
+            </div>
+          </a>
         </div>
 
         <!-- ===== PROJECT 2: MindBridge ===== -->
@@ -2161,9 +2408,9 @@
             </div>
 
             <div class="project-links">
-              <a href="http://mindbridge-connect.com/" target="_blank"><i data-lucide="globe" size="14"></i> Website</a>
-              <a href="http://linktr.ee/mindbridge.connect" target="_blank"><i data-lucide="link" size="14"></i> Linktree</a>
-              <a href="https://www.instagram.com/mindbridge.bwn/" target="_blank"><i data-lucide="instagram" size="14"></i> Instagram</a>
+              <a href="http://mindbridge-connect.com/" target="_blank" rel="noopener"><i data-lucide="globe" size="14"></i> Website</a>
+              <a href="http://linktr.ee/mindbridge.connect" target="_blank" rel="noopener"><i data-lucide="link" size="14"></i> Linktree</a>
+              <a href="https://www.instagram.com/mindbridge.bwn/" target="_blank" rel="noopener"><i data-lucide="instagram" size="14"></i> Instagram</a>
             </div>
           </div>
           <button class="btn btn-outline btn-sm modal-trigger" style="margin-top: 16px;" data-modal="mindbridge">
@@ -2201,7 +2448,7 @@
             </div>
 
             <div class="project-links">
-              <a href="https://www.instagram.com/bridgingsilence.etoiles/" target="_blank"><i data-lucide="instagram" size="14"></i> Instagram</a>
+              <a href="https://www.instagram.com/bridgingsilence.etoiles/" target="_blank" rel="noopener"><i data-lucide="instagram" size="14"></i> Instagram</a>
             </div>
           </div>
           <button class="btn btn-outline btn-sm modal-trigger" style="margin-top: 16px;" data-modal="isyarat">
@@ -2340,12 +2587,395 @@
           </div>
         </div>
       </div>
+
+      <!-- ===== UTB 40 IDEAS HIGHLIGHT ===== -->
+      <div class="research-highlight-box" style="margin-top: 24px;">
+        <div class="abstract-id">ACCEPTED ABSTRACT · ID: ABS52</div>
+        <h4 class="serif">40 Ideas for Brunei Darussalam — Universiti Teknologi Brunei (UTB) 40th Anniversary</h4>
+        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">
+          <strong>Research title:</strong> "A Human-Centered AI Framework for Preventive Digital Wellbeing in Higher Education."
+        </p>
+        <p style="font-size: 13px; color: var(--text-muted);">
+          Accepted under UTB's 40 Ideas for Brunei Darussalam, a Call for Abstracts launched in conjunction with
+          Universiti Teknologi Brunei's 40th Anniversary. The initiative aims to shape the future of higher education,
+          technology, skills and institutional development in Brunei Darussalam. Research focus: human-centered AI,
+          preventive digital wellbeing, responsible AI adoption and the role of emerging technologies in supporting
+          student wellbeing in higher education.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== BEYOND THE CLASSROOM ===== -->
+    <section id="beyond" class="section-padding">
+      <div class="section-header">
+        <span class="section-num">05</span>
+        <span>BEYOND THE CLASSROOM</span>
+      </div>
+
+      <h2 class="section-title">Engagements &amp; <em>Recognition</em></h2>
+      <p class="subtitle">
+        A curated overview of fellowships, competitions, research engagements and opportunities that shape
+        my work in AI governance, responsible technology and international affairs.
+      </p>
+
+      <div class="beyond-grid">
+
+        <!-- CATEGORY 1: Fellowships, Leadership & Youth Engagement -->
+        <div class="beyond-category">
+          <div class="beyond-category-header">
+            <i data-lucide="award" size="18"></i>
+            Fellowships, Leadership &amp; Youth Engagement
+          </div>
+
+          <div class="beyond-cards">
+
+            <!-- AI for Asia Fellowship -->
+            <div class="beyond-card">
+              <div class="beyond-card-top">
+                <h4>AI for Asia Fellowship 2026</h4>
+                <span class="status-badge status-awarded">Awarded</span>
+              </div>
+              <div class="involvement">
+                <strong>Outstanding Fellow</strong> · Capstone received a <strong>Distinction Award</strong>
+              </div>
+              <p class="description">
+                Capstone: "Governing AI's Hidden Footprint: Data Centre Environmental Disclosure in Brunei and
+                Malaysia toward an ASEAN Framework." Focus on AI governance, environmental accountability, data
+                centre transparency and regional AI policy.
+              </p>
+              <div class="project-mention">
+                <i data-lucide="file-text" size="12"></i> Capstone research · Team 7_Elevan
+              </div>
+            </div>
+
+            <!-- Commonwealth Youth Council -->
+            <div class="beyond-card">
+              <div class="beyond-card-top">
+                <h4>Commonwealth Youth Council — Are You Okay? Wellbeing Champion 2026</h4>
+                <span class="status-badge status-selected">Selected</span>
+              </div>
+              <div class="involvement">
+                Selected Wellbeing Champion
+              </div>
+              <p class="description">
+                Youth mental health advocacy using the ASK, LISTEN, CONNECT and ACT framework.
+              </p>
+            </div>
+
+            <!-- Commonwealth Student Community for AI Governance -->
+            <div class="beyond-card">
+              <div class="beyond-card-top">
+                <h4>Commonwealth Student Community for AI Governance</h4>
+                <span class="status-badge status-selected">Selected</span>
+              </div>
+              <div class="involvement">
+                Selected member
+              </div>
+              <p class="description">
+                Youth engagement, responsible AI and AI governance.
+              </p>
+            </div>
+
+            <!-- U.S.-ASEAN Learning Lab -->
+            <div class="beyond-card">
+              <div class="beyond-card-top">
+                <h4>U.S.-ASEAN Learning Lab</h4>
+                <span class="status-badge status-participant">Participant</span>
+              </div>
+              <div class="involvement">
+                Participant
+              </div>
+              <p class="description">
+                Regional learning, U.S.-ASEAN relations and international engagement.
+              </p>
+            </div>
+
+            <!-- HEAL Fellowship 2026 -->
+            <div class="beyond-card">
+              <div class="beyond-card-top">
+                <h4>HEAL Fellowship 2026</h4>
+                <span class="status-badge status-participant">Stage 2</span>
+              </div>
+              <div class="involvement">
+                Advanced to Stage 2 – Project Challenge
+              </div>
+              <p class="description">
+                Mental Health track. Developing a project proposal addressing mental health challenges.
+              </p>
+            </div>
+
+            <!-- Nunchi Fellowship (in progress, not presented as achievement) -->
+            <div class="beyond-card" style="opacity: 0.75;">
+              <div class="beyond-card-top">
+                <h4>Nunchi Fellowship</h4>
+                <span class="status-badge status-in-progress">Application</span>
+              </div>
+              <div class="involvement">
+                Application in progress
+              </div>
+              <p class="description">
+                Currently preparing application. Not a confirmed selection or achievement.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- CATEGORY 2: AI, Technology & Innovation Competitions -->
+        <div class="beyond-category">
+          <div class="beyond-category-header">
+            <i data-lucide="cpu" size="18"></i>
+            AI, Technology &amp; Innovation Competitions
+          </div>
+
+          <div class="beyond-cards">
+
+            <div class="beyond-card">
+              <div class="beyond-card-top">
+                <h4>AI Innovation Hackathon 2026 – Women in AI</h4>
+                <span class="status-badge status-participant">Participant</span>
+              </div>
+              <div class="involvement">Participant</div>
+              <p class="description">
+                AI innovation and technology-driven solutions.
+              </p>
+            </div>
+
+            <div class="beyond-card">
+              <div class="beyond-card-top">
+                <h4>NYLP AI Hackathon</h4>
+                <span class="status-badge status-participant">Participant</span>
+              </div>
+              <div class="involvement">Participant</div>
+              <p class="description">
+                AI-based innovation and problem-solving.
+              </p>
+            </div>
+
+            <div class="beyond-card">
+              <div class="beyond-card-top">
+                <h4>Hack2Skill – Future Health Challenge</h4>
+                <span class="status-badge status-participant">Participant</span>
+              </div>
+              <div class="involvement">Participated</div>
+              <p class="description">
+                Technology and innovation in healthcare and health-related challenges.
+              </p>
+            </div>
+
+            <div class="beyond-card">
+              <div class="beyond-card-top">
+                <h4>Digital Tourism Hackathon 2026 – Unseen Brunei</h4>
+                <span class="status-badge status-participant">Participant</span>
+              </div>
+              <div class="involvement">
+                Participated in a digital tourism innovation project
+              </div>
+              <p class="description">
+                Project: Unseen Brunei. Focus on digital heritage, tourism discovery, AR experiences and QR-based
+                interactions. Collaboration context: Dynamik Tech and Brunei Innovation Lab.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- CATEGORY 3: Research, Conferences & Academic Engagement -->
+        <div class="beyond-category">
+          <div class="beyond-category-header">
+            <i data-lucide="book-open" size="18"></i>
+            Research, Conferences &amp; Academic Engagement
+          </div>
+
+          <div class="beyond-cards">
+
+            <div class="beyond-card">
+              <div class="beyond-card-top">
+                <h4>UTB – 40 Ideas</h4>
+                <span class="status-badge status-accepted">Accepted Abstract</span>
+              </div>
+              <div class="involvement">
+                Accepted abstract · ID: ABS52
+              </div>
+              <p class="description">
+                "A Human-Centered AI Framework for Preventive Digital Wellbeing in Higher Education." Focus on
+                human-centered AI, preventive digital wellbeing, responsible AI and higher education.
+              </p>
+            </div>
+
+            <div class="beyond-card">
+              <div class="beyond-card-top">
+                <h4>Nusantara Regional Student Conference 2026</h4>
+                <span class="status-badge status-upcoming">Upcoming</span>
+              </div>
+              <div class="involvement">
+                Upcoming speaker / scheduled Session 1 presenter
+              </div>
+              <p class="description">
+                Presentation title: "Negara Kecil, Langkah Besar: Kepimpinan Mahasiswa Brunei Darussalam dalam
+                Memacu Pembangunan Mampan." Scheduled for December 2026. Focus on Brunei's youth leadership and
+                contributions to sustainable development.
+              </p>
+            </div>
+
+            <div class="beyond-card">
+              <div class="beyond-card-top">
+                <h4>UBD Innovate Lab Showcase 2026</h4>
+                <span class="status-badge status-selected">Selected</span>
+              </div>
+              <div class="involvement">
+                One of three UBD student-led startups featured
+              </div>
+              <p class="description">
+                Project: i.lec Enterprise. Innovation showcase involving regional and international delegates.
+              </p>
+              <div class="project-mention">
+                <i data-lucide="heart-pulse" size="12"></i> i.lec Enterprise
+              </div>
+            </div>
+
+            <div class="beyond-card">
+              <div class="beyond-card-top">
+                <h4>AI for Asia Fellowship – Capstone Research</h4>
+                <span class="status-badge status-awarded">Awarded</span>
+              </div>
+              <div class="involvement">
+                Capstone research project
+              </div>
+              <p class="description">
+                "Governing AI's Hidden Footprint: Data Centre Environmental Disclosure in Brunei and Malaysia
+                toward an ASEAN Framework." Focus on environmental accountability, AI infrastructure and
+                cross-border governance.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- CATEGORY 4: Startup & International Innovation Engagement -->
+        <div class="beyond-category">
+          <div class="beyond-category-header">
+            <i data-lucide="rocket" size="18"></i>
+            Startup &amp; International Innovation Engagement
+          </div>
+
+          <div class="beyond-cards">
+
+            <div class="beyond-card">
+              <div class="beyond-card-top">
+                <h4>ASEAN-Korea Startup Week 2026</h4>
+                <span class="status-badge status-selected">Selected</span>
+              </div>
+              <div class="involvement">
+                Selected participant
+              </div>
+              <p class="description">
+                Prepared to pitch i.lec through a three-minute startup pitch and Q&amp;A. Focus on startup
+                innovation and regional entrepreneurship.
+              </p>
+              <div class="project-mention">
+                <i data-lucide="heart-pulse" size="12"></i> i.lec
+              </div>
+            </div>
+
+            <div class="beyond-card">
+              <div class="beyond-card-top">
+                <h4>HKSTP Pitch Application 2026</h4>
+                <span class="status-badge status-in-progress">Application</span>
+              </div>
+              <div class="involvement">
+                Pitch preparation
+              </div>
+              <p class="description">
+                Prepared an i.lec pitch deck for the Hong Kong Science and Technology Parks startup pitch
+                opportunity.
+              </p>
+              <div class="project-mention">
+                <i data-lucide="heart-pulse" size="12"></i> i.lec
+              </div>
+            </div>
+
+            <div class="beyond-card">
+              <div class="beyond-card-top">
+                <h4>UNDP Youth AI4SDGs</h4>
+                <span class="status-badge status-in-progress">Application</span>
+              </div>
+              <div class="involvement">
+                Prepared application and pitch deck
+              </div>
+              <p class="description">
+                Focus on responsible AI, youth innovation and Sustainable Development Goals.
+              </p>
+            </div>
+
+            <div class="beyond-card">
+              <div class="beyond-card-top">
+                <h4>ITU AI for Good</h4>
+                <span class="status-badge status-in-progress">Application</span>
+              </div>
+              <div class="involvement">
+                Prepared application
+              </div>
+              <p class="description">
+                Focus on responsible AI and preventive digital wellbeing.
+              </p>
+              <div class="project-mention">
+                <i data-lucide="heart-pulse" size="12"></i> i.lec
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- CATEGORY 5: Courses & Certifications -->
+        <div class="beyond-category">
+          <div class="beyond-category-header">
+            <i data-lucide="check-circle" size="18"></i>
+            Courses &amp; Certifications
+          </div>
+
+          <div class="beyond-cards">
+
+            <div class="beyond-card">
+              <div class="beyond-card-top">
+                <h4>TCPS 2: CORE-2022</h4>
+                <span class="status-badge status-completed">Completed</span>
+              </div>
+              <div class="involvement">Completed</div>
+              <p class="description">
+                Online research ethics training covering ethical conduct for research involving humans.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- CATEGORY 6: Exploring Opportunities (not public achievements) -->
+        <div class="beyond-category">
+          <div class="beyond-category-header">
+            <i data-lucide="compass" size="18"></i>
+            Exploring Opportunities
+          </div>
+
+          <div class="exploring-opportunities-note">
+            <p>These are not presented as awards, completed programs or confirmed selections.</p>
+            <ul>
+              <li>CAIDP AI Policy Clinic</li>
+              <li>ITU Youth Advisory Board</li>
+              <li>Learning Planet Youth Design Challenge</li>
+              <li>SDG Innovation Summit Malaysia</li>
+              <li>IYC15 2027</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
     </section>
 
     <!-- ===== FELLOWSHIPS & PROGRAMMES ===== -->
     <section class="section-padding">
       <div class="section-header">
-        <span class="section-num">05</span>
+        <span class="section-num">06</span>
         <span>FELLOWSHIPS &amp; PROGRAMMES</span>
       </div>
 
@@ -2360,7 +2990,7 @@
             <div class="tl-org">Selected Participant</div>
             <p>
               Selected for the Aspire Leader Program — a leadership development initiative.
-              <a href="https://www.google.com/goto?url=CAESeAHrOzAVXZ77ynDTtJLt0vsXfyifDiuHaiFL_VH6GTLsFYM9HmeyPu7K582NL6FAqMr8e-Rr2zuuj4g27O5un0gIMhsfWuBtE-Mo_dyho9QuvedW_QtqFyuaG9na4qNKBznGSxHSLwodbqIIdHhhRf9OB96XxbY_VA" target="_blank" style="color: var(--accent-blue); font-weight: 600; text-decoration: none;">Learn more <i data-lucide="external-link" size="12" style="vertical-align: middle;"></i></a>
+              <a href="https://www.google.com/goto?url=CAESeAHrOzAVXZ77ynDTtJLt0vsXfyifDiuHaiFL_VH6GTLsFYM9HmeyPu7K582NL6FAqMr8e-Rr2zuuj4g27O5un0gIMhsfWuBtE-Mo_dyho9QuvedW_QtqFyuaG9na4qNKBznGSxHSLwodbqIIdHhhRf9OB96XxbY_VA" target="_blank" rel="noopener" style="color: var(--accent-blue); font-weight: 600; text-decoration: none;">Learn more <i data-lucide="external-link" size="12" style="vertical-align: middle;"></i></a>
             </p>
           </div>
         </div>
@@ -2441,7 +3071,7 @@
     <!-- ===== FOUNDER / ENTREPRENEURSHIP ===== -->
     <section class="section-padding">
       <div class="section-header">
-        <span class="section-num">06</span>
+        <span class="section-num">07</span>
         <span>FOUNDER &amp; ENTREPRENEURSHIP</span>
       </div>
 
@@ -2483,7 +3113,7 @@
     <!-- ===== EXPERIENCE / JOURNEY ===== -->
     <section class="section-padding">
       <div class="section-header">
-        <span class="section-num">07</span>
+        <span class="section-num">08</span>
         <span>JOURNEY</span>
       </div>
 
@@ -2560,7 +3190,7 @@
     <!-- ===== CURRENTLY EXPLORING ===== -->
     <section class="section-padding">
       <div class="section-header">
-        <span class="section-num">08</span>
+        <span class="section-num">09</span>
         <span>CURRENTLY EXPLORING</span>
       </div>
 
@@ -2616,7 +3246,7 @@
           <i data-lucide="copy" size="16" style="color: var(--text-muted);"></i>
         </div>
 
-        <a href="https://www.instagram.com/waznah.dev/" target="_blank" class="contact-item">
+        <a href="https://www.instagram.com/waznah.dev/" target="_blank" rel="noopener" class="contact-item">
           <div class="contact-item-left">
             <i data-lucide="instagram" style="color: var(--accent-orange);"></i>
             <div>
@@ -2627,7 +3257,7 @@
           <i data-lucide="external-link" size="16" style="color: var(--text-muted);"></i>
         </a>
 
-        <a href="https://linkedin.com/in/waznah-haji-mohd-sallehin-9124a427a" target="_blank" class="contact-item">
+        <a href="https://www.linkedin.com/in/waznah-binti-haji-mohd-sallehin-9124a427a/" target="_blank" rel="noopener" class="contact-item">
           <div class="contact-item-left">
             <i data-lucide="linkedin" style="color: var(--accent-orange);"></i>
             <div>
@@ -2806,14 +3436,6 @@
       if (e.target === modalOverlay) {
         modalOverlay.classList.remove('active');
       }
-    });
-
-    // --- Try i.lec button (configurable destination) ---
-    document.getElementById('tryIlecBtn').addEventListener('click', (e) => {
-      e.preventDefault();
-      // Replace '#' with the actual i.lec URL when available
-      // window.open('https://your-ilec-url-here', '_blank');
-      alert('i.lec early-stage experience link is configurable. Insert the actual URL when ready.');
     });
 
     // --- Paper Reveal Toggle ---
