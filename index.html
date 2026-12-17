@@ -129,14 +129,79 @@ body:has(dialog[open]){overflow:hidden}
  #folio #roomList button{padding-block:11px}
 }
 @media(max-width:370px){#folio .choices a{min-width:100%}}
+#folio{--rust:#9b421b;--coal:#092638}
+#folio .signature b{background:repeating-conic-gradient(#d8954f 0deg 12deg,transparent 12deg 30deg)}
+#folio .mast{border-color:#8b978c70}
+#folio.landing{position:relative;isolation:isolate;background:#051929;color:#fff5dd;--rust:#ffcf88;--coal:#fff5dd;overflow:hidden}
+#folio:not(.landing) #river,#folio:not(.landing) #light,#folio.landing #elevation,#folio.landing .mast a:not(.signature){display:none}
+#folio #river,.landing:before,.landing:after{position:absolute;inset:0;height:100%;width:100%;z-index:-2;animation:none;pointer-events:none}
+.landing:before,.landing:after{content:'';z-index:-1;background:linear-gradient(90deg,#041725ee 0%,#041725a3 36%,transparent 68%),linear-gradient(0deg,#021420 0%,transparent 20%)}
+.landing:after{background:radial-gradient(ellipse,#ffdf82 0%,transparent 24%) 0 0/153px 195px;mask-image:linear-gradient(transparent 75%,black);opacity:.26;animation:drift 12s linear infinite}
+@keyframes drift{to{background-position:153px -195px}}
+#folio.landing .spread{display:flex;align-items:center;padding:7vh 0}
+#folio.landing h1{font-size:min(9.4vw,16vh);line-height:.88;margin:.24em 0 .31em;letter-spacing:-.055em}
+#folio.landing h1 em{display:block}
+#folio.landing .choices{max-width:540px;gap:14px}
+#folio.landing .choices a{background:#09283db3;color:#fff7e8;border:1px solid #ffe6bd99;border-radius:6px;padding:17px 20px;align-items:center;min-width:215px;backdrop-filter:blur(12px);font:25px Georgia}
+#folio.landing .choices a:first-child{background:#f9efd7;color:#092638}
+#folio.landing .choices a:hover{background:#ffd391;color:#142935}
+#folio.landing .choices small{margin-top:6px;font-size:13px}
+#folio.landing .caption{color:#ffdb9f;letter-spacing:.18em}
+#folio .prompt{font-size:16px;margin-bottom:18px}
+#folio.landing footer{border-color:#fff4d84a}
+#folio #light,#folio #audioSwitch,#folio #view{padding:8px 13px;border:1px solid #938b76a3;border-radius:30px;font-size:13px}
+#folio #audioSwitch:before{content:'ııllıı';letter-spacing:1px;margin-right:8px}
+#folio #light:before{content:'☼';margin-right:7px}
+#folio .mast nav{gap:12px}
+#folio #files.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,323px),1fr));gap:28px 24px;border:0;align-items:start}
+#folio #files.tiles button{border:0;display:flex;align-items:start;flex-direction:column;gap:8px;padding:0 0 16px;font-size:29px}
+#folio #files.tiles button:after{display:none}
+#folio #files.tiles button small{margin:0;text-align:left}
+#folio .cover{width:100%;height:auto;display:block;margin-bottom:7px;transition:transform .3s}
+#folio button:hover .cover{transform:translateY(-5px)}
+#folio #indexNav a{padding:5px 0}
+#folio #files.tiles button span{overflow-wrap:anywhere}
+#folio #catalog .actions{margin-bottom:12px}
+#folio #count{margin-right:auto}
+#folio #plate{object-fit:contain;border:0}
+#folio #investigation .caption{color:var(--rust)}
+#folio.inquiry{background:#081e2e;color:#fff1d5;--coal:#fff1d5;--rust:#ffce84}
+#folio.inquiry #elevation{filter:none}
+#folio.inquiry #pins button{background:#9b421b}
+#folio.inquiry #pins button.found{background:#17625a}
+#folio.inquiry dialog,#folio.landing dialog{--coal:#092638;--rust:#9b421b}
+#folio.inquiry #roomList button:before{background:#ffce84}
+#folio.inquiry #roomList button:after{border-color:#ffce84}
+#folio.inquiry canvas{filter:sepia(.28)}
+#folio #investigation>p{font-size:16px;max-width:445px}
+@media(max-width:819px){
+ .landing:before{background:linear-gradient(180deg,#021827bb 0%,#02182784 41%,transparent 62%,transparent 83%,#021723 99%)}
+ #folio.landing .spread{justify-content:flex-start;padding:4svh 0 0;min-height:max(690px,84svh)}
+ #folio.landing h1{font-size:clamp(50px,min(15vw,9vh),79px);margin:18px 0 22px}
+ #folio.landing .choices{gap:8px}
+ #folio.landing .choices a{min-width:0;font-size:clamp(16px,4.5vw,22px);padding:12px 9px}
+ #folio.landing .choices a:after{width:7px;height:7px;margin-left:3px;flex-shrink:0}
+ #folio.landing .choices small{font-size:11px}
+ #folio.landing .caption{font-size:10px}
+ #folio.landing .mast nav{gap:6px}
+ #folio.landing .signature{font-size:16px;gap:5px}
+ #folio.landing .signature b{width:17px;height:17px}
+ #folio #light,#folio #audioSwitch{font-size:12px;padding:7px 9px}
+ #folio .prompt{font-size:14px;margin-bottom:13px}
+ #folio #find{width:calc(100% - 116px)}
+ #folio #count{order:3}
+ #folio #plate{height:175px}
+}
+@media(max-width:370px){#folio #light:before,#folio #audioSwitch:before{display:none}}
+@media(prefers-reduced-motion:reduce){.landing:after{animation:none}#folio .cover{transition:none}}
 </style>
 </head>
 <body>
 <main id="folio" tabindex="-1">
-  <header class="mast">
+  <canvas id="river" aria-hidden="true"></canvas><header class="mast">
     <a href="#entry" class="signature"><b aria-hidden="true"></b> Waznah HMS</a>
     <nav><a href="#professional">Professional</a><a href="#curious">Curious</a>
-    <button id="audioSwitch" aria-pressed="false">Sound off</button></nav>
+    <button id="light">Dusk</button><button id="audioSwitch" aria-pressed="false">Sound off</button></nav>
   </header>
   <nav id="indexNav" aria-label="Portfolio sections" hidden>
     <a href="#about">Journey</a><a href="#skills">Skills</a><a href="#projects">Projects</a>
@@ -145,11 +210,11 @@ body:has(dialog[open]){overflow:hidden}
   </nav>
   <section id="entrance" class="spread">
     <div class="intro" id="intro">
-      <p class="caption">Personal portfolio &nbsp; / &nbsp; Brunei Darussalam</p>
-      <h1>How would <br>you like to <br><em>explore?</em></h1>
+      <p class="caption">Brunei Darussalam &nbsp; / &nbsp; Portfolio 2026</p>
+      <h1>The Waznah <em>Archives</em></h1><p class="prompt">How would you like to explore?</p>
       <div class="choices">
-        <a href="#professional"><span>Professional<small>Browse my work and CV</small></span></a>
-        <a href="#curious"><span>Curious<small>Investigate the archive</small></span></a>
+        <a href="#professional"><span>Professional<small>Explore my work and CV</small></span></a>
+        <a href="#curious"><span>Curious<small>Solve a four-room mystery</small></span></a>
       </div>
     </div>
     <div class="intro" id="investigation" hidden>
@@ -177,7 +242,7 @@ body:has(dialog[open]){overflow:hidden}
     </div>
     <div class="finder">
       <input type="search" id="find" placeholder="Search all files" aria-label="Search all files">
-      <span class="caption" id="count" role="status"></span>
+      <span class="caption" id="count" role="status"></span><button id="view">List view</button>
     </div>
     <div id="files"></div>
   </section>
@@ -197,6 +262,114 @@ body:has(dialog[open]){overflow:hidden}
   </dialog>
 </main>
 <script>
+// A procedurally illustrated river. Repaint only on a size or palette change.
+function river(day=false){
+ const canvas=document.getElementById('river'), c=canvas.getContext('2d');
+ const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(devicePixelRatio*1.25,2,2400/w);
+ canvas.width=w*d;canvas.height=h*d;c.scale(d,d);
+ let seed=789;
+ const rand=()=> (seed=seed*16807%2147483647)/2147483647;
+ const mobile=w<820, x=w*(mobile?.57:.754), y=h*(mobile?.825:.713), r=Math.min(w*(mobile?.2:.125),h*.205);
+ const gold=day?'#fff0bc':'#ffdda0',ink='#082432';
+ function rect(a,b,u,v,f){c.fillStyle=f;c.fillRect(a,b,u,v)}
+ function circle(a,b,s,f){c.fillStyle=f;c.beginPath();c.arc(a,b,s,0,7);c.fill()}
+ function path(points,f){c.beginPath();points.forEach(([a,b])=>c.lineTo(a,b));c.fillStyle=f;c.fill()}
+ function grad(a,b,colors){const g=c.createLinearGradient(0,a,0,b);colors.forEach((f,i)=>g.addColorStop(i/(colors.length-1),f));return g}
+ rect(0,0,w,h,grad(0,y,day?['#143950','#588791','#e6aa74','#f89654']:['#041423','#0c334b','#28616c','#efb576']));
+ for(let i=0;i<650;i++)circle(rand()*w,rand()*y,rand()**5*1.3+.25,'rgba(255,239,196,'+rand()*.83+')');
+ const my=y-r*1.94, halo=c.createRadialGradient(x,my,r*.8,x,my,r*2.35);
+ halo.addColorStop(0,'#ffe6a68c');halo.addColorStop(1,'#ffbf6f00');circle(x,my,r*2.35,halo);
+ circle(x,my,r,grad(my-r,my+r,['#fff4ce',gold,'#ffad62']));
+ for(let i=0;i<300;i++){
+  let a=rand()*w,b=y-r*(.5+rand()*1.99);
+  path([[a,b],[a+rand()*90,b-rand()*4],[a+rand()*230,b]],'#ffe4b627');
+ }
+ for(let j=0;j<4;j++){
+  const color=['#43727a','#275965','#154150','#092b3c'][j];
+  let z=0;
+  for(let a=0;a<w;a+=1.2){
+   z=.94*z+rand()*3-1.5;
+   const b=y-r*(mobile?.61:1)*((3.7-j)*(.26+.15*Math.sin(a/w*13+j*.3)+.053*Math.cos(a/w*32+j)))+z;
+   rect(a,b,2,y-b+3,color);
+   if(rand()<.2)circle(a,b,rand()*r*.046,color);
+  }
+ }
+ // Waterfront houses and pilings
+ function house(a,b,s){
+  rect(a,b-s,s*1.7,s,ink);
+  path([[a-.3*s,b-s],[a+.32*s,b-s*1.63],[a+1.46*s,b-s*1.63],[a+2*s,b-s]],ink);
+  rect(a,b-s,s*1.7,1,'#b27545');
+  for(let i=0;i<4;i++){rect(a+s*.44*i,b,1.8,s,ink);if(rand()<.7)rect(a+s*(.14+.39*i),b-s*.7,s*.18,s*.36,gold)}
+ }
+ for(let a=0;a<w;a+=r*.27)house(a,y-r*.054,r*(.055+rand()*.12));
+ c.save();c.translate(x,y);c.scale(r/100,r/100);
+ // Archive with a lantern dome, terraces and colonnade
+ for(let side of [-1,1]){
+  c.save();c.scale(side,1);
+  for(let i=0;i<3;i++){
+   const a=37+i*27,b=-68+i*14;
+   rect(a,b,35,-b,ink);rect(a-2,b,39,1.3,gold);
+   for(let j=0;j<4;j++)rect(a+4+j*6,b+6,2.5,-b-15,rand()<.5?'#b57944':'#ffe29b');
+  }
+  const t=75;rect(t,-104,8,104,ink);rect(t-2,-88,12,2,ink);
+  path([[t-1,-104],[t+4,-125],[t+9,-104]],ink);rect(t+3,-102,2,10,gold);
+  c.restore()
+ }
+ c.beginPath();c.moveTo(-43,-91);c.bezierCurveTo(-50,-130,-9,-134,0,-153);c.bezierCurveTo(9,-134,50,-130,43,-91);c.fillStyle=ink;c.fill();
+ rect(-.8,-168,1.6,26,ink);circle(0,-156,2.5,ink);
+ for(let i=-4;i<=4;i++){c.beginPath();c.moveTo(0,-151);c.bezierCurveTo(i*2,-132,i*10,-133,i*10,-94);c.strokeStyle='#b79356';c.lineWidth=.55;c.stroke()}
+ rect(-44,-94,88,94,ink);rect(-47,-94,94,1,gold);rect(-49,-86,98,3,ink);
+ for(let a=-36;a<=36;a+=9){circle(a,-76,2.4,gold);rect(a-2.4,-76,4.8,21,gold);rect(a-2,-46,4,33,'#db984e')}
+ rect(-18,-53,36,53,ink);circle(0,-30,11,gold);rect(-11,-30,22,30,gold);
+ rect(-125,-6,250,6,ink);
+ c.restore();
+ rect(0,y,w,h-y,grad(y,h,['#32747b','#143d50','#041524']));
+ for(let i=0;i<h-y;i+=1){
+  const v=i/(h-y),shift=(rand()-.5)*(4+44*v);
+  c.globalAlpha=.68-.45*v;
+  c.drawImage(canvas,0,Math.max(0,(y-i*.94-1)*d),w*d,d,shift,y+i,w,1.3);
+ }
+ c.globalAlpha=1;
+ for(let i=0;i<1800;i++){
+  const b=rand()*(h-y),a=rand()*w;
+  rect(a,y+b,rand()*(5+b*.18),rand()*1.45,Math.abs(a-x)<r*rand()*.48?'#ffce80a6':'#79b4b643');
+ }
+ for(let i=0;i<10;i++){
+  const a=x+r*(.45+rand()*1.36),b=my+r*(rand()-.6),s=rand()*6+3;
+  path([[a-s,b-3],[a,b],[a+s,b-4],[a,b+2]],ink)
+ }
+ // Fine paper grain
+ let pixels=c.getImageData(0,0,canvas.width,canvas.height),p=pixels.data;
+ for(let i=0;i<p.length;i+=4){let n=(rand()-.5)*12;p[i]+=n;p[i+1]+=n;p[i+2]+=n}
+ c.putImageData(pixels,0,0);ripple();
+}
+
+// Animate a few bands of reflected light without redrawing the landscape.
+let waterFrame,previous=0;
+function ripple(){
+ cancelAnimationFrame(waterFrame);
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const target=document.getElementById('river'),ctx=target.getContext('2d');
+ const source=document.createElement('canvas');
+ source.width=target.width;source.height=target.height;
+ source.getContext('2d').drawImage(target,0,0);
+ function frame(t){
+  if(!target.clientWidth)return;
+  waterFrame=requestAnimationFrame(frame);
+  if(t-previous<65)return;
+  previous=t;
+  ctx.save();ctx.resetTransform();
+  const height=source.height, width=source.width;
+  const start=Math.ceil(height*(target.clientWidth<820?.83:.72));
+  for(let b=start;b<height;b+=3){
+   const shift=Math.sin(t*.0018+b*.14)*Math.cos(b*.5)*width*.003;
+   ctx.drawImage(source,0,b,width,3,shift,b,width,3);
+  }
+  ctx.restore();
+ }
+ waterFrame=requestAnimationFrame(frame);
+}
+
 // Architectural elevation in a fixed drawing space. All hotspots use the same coordinates.
 function drawArchive(canvas) {
   const c = canvas.getContext('2d');
@@ -592,6 +765,32 @@ const collections = {
       });
     }
   }
+// Original engraved plates indexed by subject.
+function cover(title,index) {
+ const image=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ image.setAttribute('aria-hidden','true');
+ image.setAttribute('viewBox','0 0 400 195');
+ image.setAttribute('class','cover');
+ const kind=/lec|wellbeing|support|mindbridge/i.test(title)?0:/ai|govern|policy|comput/i.test(title)?1:/clue|history|paper/i.test(title)?2:/okay|community|youth/i.test(title)?3:(index+4)%7;
+ const [bg,fg]=[['#124b50','#f4dca3'],['#0c2a43','#9ce0dd'],['#673329','#facd86'],['#cf7548','#fff0cd'],['#29374b','#f9c27e'],['#462c46','#ffbca8'],['#315258','#f6e6c1']][kind];
+ let markup='<rect width="400" height="195" fill="'+bg+'"/><g fill="none" stroke="'+fg+'" stroke-width=".85">';
+ for(let i=0;i<36;i++){
+  let a=i*4;
+  markup+=[
+   '<path d="M0 '+(120+i)+' Q100 '+(160-a)+' 200 102 T400 '+(50+i)+'"/>',
+   '<ellipse cx="200" cy="98" rx="125" ry="46" transform="rotate('+a+' 200 98)"/>',
+   '<rect x="145" y="43" width="110" height="110" transform="rotate('+a+' 200 98) scale(1)"/>',
+   '<circle cx="'+(155+i*2.6)+'" cy="96" r="61"/>',
+   '<path d="M'+(60+a)+' 180 L200 '+(12+i*2)+' L'+(340-a)+' 180"/>',
+   '<ellipse cx="200" cy="97" rx="'+(15+i*2)+'" ry="67" transform="rotate('+a+' 200 97)"/>',
+   '<path d="M'+(110+i*2)+' 172 v-70 a'+(90-i*2)+' '+(90-i*2)+' 0 0 1 '+(180-i*4)+' 0 v70"/>'
+  ][kind]
+ }
+ image.innerHTML=markup+'</g><circle cx="'+(kind===0?245:200)+'" cy="'+(kind===0?57:98)+'" r="'+(kind===0?27:7)+'" fill="'+fg+'"/><text x="16" y="23" fill="'+fg+'" font-family="monospace" font-size="11">FIG. '+String(index+1).padStart(2,'0')+'</text>';
+ return image;
+}
+let gallery=true;
+byId('view').onclick=()=>{gallery=!gallery;renderList()};
   function renderList() {
     const page=collections[currentPage()] || collections.professional;
     const term=search.value.trim().toLowerCase();
@@ -599,8 +798,11 @@ const collections = {
       .filter(item=>item.slice(0,3).join(' ').toLowerCase().includes(term)) : page.items;
     list.replaceChildren();
     byId('count').textContent=term ? rows.length+' matching files' : '';
-    for(const item of rows) {
+    list.classList.toggle('tiles',gallery);
+    byId('view').textContent=gallery?'List view':'Gallery';
+    for(const [i,item] of rows.entries()) {
       const row=element(list,'button','');
+      if(gallery)row.append(cover(item[0],i));
       element(row,'span',item[0]);
       element(row,'small',item[1]);
       row.onclick=()=>readEntry(item);
@@ -640,12 +842,25 @@ const collections = {
     control.textContent=sound?'Sound on':'Sound off';
     control.setAttribute('aria-pressed',String(!!sound));
   };
+  let dusk=false,resizeTimer;
+  function paint(){
+    if(byId('folio').classList.contains('landing'))river(dusk);
+  }
+  byId('light').onclick=()=>{
+    dusk=!dusk;
+    byId('light').textContent=dusk?'Night':'Dusk';
+    paint();
+  };
+  window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(paint,150)});
+  document.fonts.ready.then(paint);
   function route() {
     if(dialog.open) dialog.close();
     const key=currentPage();
     const page=Object.hasOwn(collections,key) ? collections[key] : null;
     const curious=key==='curious';
     const entrance=!page && key!=='contact';
+    byId('folio').classList.toggle('landing',entrance&&!curious);
+    byId('folio').classList.toggle('inquiry',curious);
     byId('entrance').hidden=!entrance;
     byId('intro').hidden=curious;
     byId('investigation').hidden=!curious;
@@ -669,7 +884,7 @@ const collections = {
     document.title=(page?.title || (curious?'Curious':key==='contact'?'Contact':'The Waznah Archives'))+' | Waznah HMS';
     const target=byId('folio');
     target.focus({preventScroll:true});
-    scrollTo(0,0);
+    scrollTo(0,0);paint();
   }
   drawArchive(byId('drawing'));
   byId('plate').src=byId('drawing').toDataURL();
