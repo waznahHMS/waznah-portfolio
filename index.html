@@ -231,8 +231,6 @@ const collections = {
       ['Side Quest Lagi','Booking prototype','The prototype helps Bruneian businesses fill short shifts. Applicants see the pay and district first. A confirmed booking unlocks the meeting point. Once the owner confirms completion, the worker can print a certificate. The local build uses a Python server.'],
       ['Projek Isyarat','Editor · Technical crew','For Bridging Silence, Team ETOILES ran a sign language awareness campaign in Brunei on June 16–22, 2026. I edited the videos, added high-contrast subtitles and prepared the downloadable sign language poster.','Visit the campaign','https://www.instagram.com/bridgingsilence.etoiles/'],
       ['FolioWeave','Interactive prototype · ASEAN × France','How do you adapt a traditional motif without losing its meaning? Compare six UNESCO records across fashion, communication and folklore. Draft a collaboration brief, prepare questions for practitioners and export your notes or an optional AI review prompt.','Open FolioWeave ↗','./folioweave/index.html'],
-      ['i.lec websites & Journal Shop','Web prototypes','I explored two ways to introduce i.lec. The product site walks visitors through a check-in. The company site explains the work behind it. A separate journal storefront includes a preview checkout and a sandbox example for PayPal orders with a Cloudflare Worker.','Visit the landing page','https://ilec-landing-page.talktoilec.workers.dev/'],
-      ['Maison Terracotta','Portfolio study','An earlier portfolio let visitors filter technology, research and creative projects. For this edition I asked a different question. What if visitors could choose how they wanted to explore before they even saw my résumé?','Visit the archive','#curious']
     ]
   },
   hackathons: {
@@ -250,9 +248,9 @@ const collections = {
     title:'Reading room',accent:'room',
     intro:'My research asks what institutions disclose and what people can actually learn from that information. Select a title for the summary and its current status.',
     items:[
-      ['Governing AI’s Hidden Footprint','Capstone · Distinction','Data Centre Environmental Disclosure in Brunei and Malaysia toward an ASEAN Framework. I led the Brunei research with Ooi Rui Zhe and Afrina on our AI for Asia Fellowship team. We compared disclosure practices and proposed minimum reporting requirements and a public registry. I received Outstanding Fellow recognition.'],
+      ['Governing AI’s Hidden Footprint','Capstone · Distinction','Data Centre Environmental Disclosure in Brunei and Malaysia toward an ASEAN Framework. I led the Brunei research with Ooi Rui Zhe and Afrina Nur Evalina on our AI for Asia Fellowship team. We compared disclosure practices and proposed minimum reporting requirements and a public registry. I received Outstanding Fellow recognition.','Read capstone · PDF ↗','./research/Governing-AIs-Hidden-Footprint-2026.pdf'],
       ['A Human-Centered AI Framework for Preventive Digital Wellbeing in Higher Education','UTB · Abstract accepted','Universiti Teknologi Brunei accepted abstract ABS52 for 40 Ideas for Brunei Darussalam. My eight-page policy and technology brief proposes an opt-in university pilot with privacy protections, time limits and routes to human support. The proposal calls for independent evaluation before expansion.'],
-      ['Daripada Kampus kepada Komuniti','Concept paper · Draft','I developed this paper after the Nusantara panel. It explores how students can facilitate lifelong learning with local communities and how regional cooperation could support that work.','See the panel','#programs'],
+      ['Daripada Kampus kepada Komuniti','Nusantara 2026 · Concept and working papers','Memperkasa Pendidikan Sepanjang Hayat dan Pembangunan Masyarakat. My concept paper asks how students can share what they learn with local communities. The working paper expands on my panel presentation and proposes a 12-week pilot with community partners. Both papers are in Malay.','Concept paper · PDF ↗','./research/Nusantara-2026-Concept-Paper.pdf','Working paper · Draft PDF ↗','./research/Nusantara-2026-Working-Paper.pdf'],
       ['When an AI Check-In Ends','Methods manuscript · Draft','Auditing Access to Student Support in Brunei and the Maldives. I compared public counseling instructions at UBD and Villa College. A simulated task would test whether students can identify the next step and recognize when a response time is unknown. The manuscript reports no participant data.'],
       ['What Others Call a Crush','Policy brief · Draft','How Universities Can Respond to Unwanted Pursuit Between Students. This brief for the World Youth Dialogue proposes that students can ask for advice before deciding whether to make a complaint. It recommends explaining the limits of confidentiality before collecting names.'],
       ['When the AI Check-In Ends','GMH Asia-Pacific 2027 · Draft','Designing for Student Wellbeing on Asia-Pacific Campuses. This proposed evaluation of i.lec asks whether students understand the session timer and can locate a suitable human contact independently. The symposium abstract awaits pilot data.']
@@ -277,7 +275,7 @@ const collections = {
     title:'Programs & talks',accent:'talks',
     intro:'A field log of where I’ve shared my work and what I’m studying next.',
     items:[
-      ['Nusantara Regional Student Conference','Panel speaker · December 19, 2026','I presented in Bahasa Melayu during Session 1 of Persidangan Mahasiswa Nusantara Matlamat Pembangunan Mampan 2026. I discussed how Bruneian students can contribute to sustainable development by sharing what they learn on campus with local communities.'],
+      ['Nusantara Regional Student Conference','Panel speaker · December 19, 2026','I presented in Bahasa Melayu during Session 1 of Persidangan Mahasiswa Nusantara Matlamat Pembangunan Mampan 2026. I discussed how Bruneian students can contribute to sustainable development by sharing what they learn on campus with local communities.','Concept paper · PDF ↗','./research/Nusantara-2026-Concept-Paper.pdf','Working paper · Draft PDF ↗','./research/Nusantara-2026-Working-Paper.pdf'],
       ['Youth Economy Lab','Accepted · Winter 2026/27','I chose the policy track for the Winter Cohort.'],
       ['Mental Health E-Course','Accepted · Cohort 1','Y-PEER Asia Pacific, YWCA and the Me for Myself Campaign accepted me for the December 2026 cohort on self-care, coping strategies, peer support and advocacy.'],
       ['UBD Innovate Lab Showcase','Nov 2 & 4, 2026','I demonstrated i.lec as one of three student-led startups invited to the showcase. Visitors asked why conversations had a timer. That question shaped my proposed usability research.'],
@@ -304,7 +302,10 @@ const collections = {
   }
   function link(label,target) {
     const row=element(content,'p','');
-    element(row,'a',label).href=target;
+    const a=element(row,'a',label);
+    a.href=target;
+    if(target.endsWith('.pdf')){a.target='_blank';a.rel='noopener'}
+    if(target.endsWith('.pptx'))a.download=target.split('/').pop();
   }
   function readEntry([title,role,body,...links]) {
     openFile(role,title,body);
