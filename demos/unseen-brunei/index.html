@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Unseen Brunei · AR Heritage</title>
+  <!-- Apple-style minimalism + corporate luxury -->
+  <style>
+    /* ----- Apple UI / Minimalist Corporate Reset ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0a0a0c;
+      font-family: -apple-system, 'Inter', 'SF Pro Display', 'Helvetica Neue', system-ui, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+      color: #fff;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ----- premium glass-morphism container ----- */
+    .phone-frame {
+      max-width: 400px;
+      width: 100%;
+      background: rgba(18, 18, 22, 0.7);
+      backdrop-filter: blur(24px) saturate(1.4);
+      -webkit-backdrop-filter: blur(24px) saturate(1.4);
+      border-radius: 56px;
+      padding: 18px 16px 28px;
+      box-shadow: 
+        0 30px 60px -20px rgba(0,0,0,0.9),
+        0 0 0 0.5px rgba(255,255,255,0.06),
+        inset 0 1px 0 rgba(255,255,255,0.04);
+      border: 0.5px solid rgba(255,255,255,0.03);
+      transition: all 0.3s ease;
+    }
+
+    /* ----- status bar (minimal) ----- */
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 6px 18px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.2px;
+      color: rgba(255,255,255,0.35);
+      text-transform: uppercase;
+      font-feature-settings: "tnum";
+    }
+    .status-bar span:first-child {
+      opacity: 0.6;
+      font-weight: 400;
+    }
+    .status-bar span:last-child {
+      background: rgba(255,255,255,0.04);
+      padding: 2px 12px;
+      border-radius: 40px;
+      font-size: 12px;
+    }
+
+    /* ----- AR viewport (glass + subtle glow) ----- */
+    .ar-viewport {
+      background: rgba(10, 10, 14, 0.4);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border-radius: 40px;
+      padding: 6px;
+      box-shadow: 
+        inset 0 0 0 0.5px rgba(255,255,255,0.04),
+        0 12px 40px -8px rgba(0,0,0,0.8);
+      border: 0.5px solid rgba(255,255,255,0.02);
+      position: relative;
+    }
+
+    .ar-canvas {
+      background: radial-gradient(circle at 30% 30%, #1f1c2a, #0d0b12);
+      border-radius: 34px;
+      aspect-ratio: 1/1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 0.5s cubic-bezier(0.23, 1, 0.32, 1), background 0.4s ease;
+      box-shadow: inset 0 0 60px rgba(0,0,0,0.8);
+      border: 0.5px solid rgba(255,215,100,0.03);
+    }
+
+    /* subtle animated grain overlay */
+    .ar-canvas::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      opacity: 0.15;
+      mix-blend-mode: overlay;
+    }
+
+    /* ----- AR scene content (elegant) ----- */
+    .ar-scene {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+
+    .landmark-3d {
+      font-size: 96px;
+      filter: drop-shadow(0 12px 30px rgba(0,0,0,0.7)) drop-shadow(0 0 40px rgba(210, 160, 40, 0.06));
+      transform: scale(1) rotateY(0deg);
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      background: rgba(255,255,255,0.02);
+      border-radius: 100px;
+      padding: 8px 18px;
+      line-height: 1.2;
+      backdrop-filter: blur(2px);
+      border: 0.5px solid rgba(255,215,100,0.08);
+      margin-bottom: 6px;
+    }
+
+    .ar-label {
+      background: rgba(20, 20, 26, 0.6);
+      backdrop-filter: blur(20px) saturate(1.6);
+      -webkit-backdrop-filter: blur(20px) saturate(1.6);
+      padding: 12px 32px;
+      border-radius: 100px;
+      color: #f5efe8;
+      font-weight: 500;
+      font-size: 20px;
+      letter-spacing: -0.2px;
+      border: 0.5px solid rgba(255,215,100,0.08);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.03);
+      text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+      font-feature-settings: "tnum";
+      margin-top: 4px;
+    }
+
+    /* ----- badge pulse (Apple-like notification) ----- */
+    .badge-pulse {
+      position: absolute;
+      bottom: 24px;
+      right: 24px;
+      background: rgba(255, 215, 80, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #0f0d12;
+      padding: 10px 20px 10px 18px;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 8px 30px rgba(255, 200, 60, 0.25), 0 0 0 0.5px rgba(255,215,100,0.2);
+      letter-spacing: -0.1px;
+      border: 0.5px solid rgba(255,255,255,0.15);
+      animation: floatPulse 2.6s ease-in-out infinite;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    @keyframes floatPulse {
+      0% { transform: translateY(0px) scale(1); box-shadow: 0 8px 30px rgba(255, 200, 60, 0.15); }
+      50% { transform: translateY(-3px) scale(1.01); box-shadow: 0 12px 40px rgba(255, 200, 60, 0.25); }
+      100% { transform: translateY(0px) scale(1); box-shadow: 0 8px 30px rgba(255, 200, 60, 0.15); }
+    }
+    .badge-icon {
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    /* story hint – minimal floating chip */
+    .story-float {
+      position: absolute;
+      bottom: 86px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      pointer-events: none;
+      z-index: 3;
+    }
+    .story-float span {
+      background: rgba(12, 12, 18, 0.55);
+      backdrop-filter: blur(16px) saturate(1.4);
+      -webkit-backdrop-filter: blur(16px) saturate(1.4);
+      padding: 6px 22px;
+      border-radius: 80px;
+      color: rgba(255, 240, 220, 0.6);
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.2px;
+      border: 0.5px solid rgba(255,255,255,0.04);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+    }
+
+    /* ----- district selector (pill style) ----- */
+    .district-selector {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 18px 0 14px;
+    }
+    .district-btn {
+      background: rgba(255,255,255,0.02);
+      border: 0.5px solid rgba(255,255,255,0.04);
+      color: rgba(255,255,255,0.4);
+      border-radius: 80px;
+      padding: 6px 18px;
+      font-weight: 400;
+      font-size: 12px;
+      letter-spacing: 0.2px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      backdrop-filter: blur(4px);
+      background: rgba(20,20,24,0.3);
+      font-feature-settings: "tnum";
+    }
+    .district-btn.active {
+      background: rgba(255, 215, 80, 0.12);
+      border-color: rgba(255, 215, 80, 0.2);
+      color: #f5e6c4;
+      box-shadow: 0 0 20px rgba(255, 200, 60, 0.03);
+    }
+    .district-btn:hover {
+      color: rgba(255,255,255,0.7);
+      border-color: rgba(255,255,255,0.08);
+    }
+
+    /* ----- controls (clean, minimal) ----- */
+    .controls {
+      display: flex;
+      gap: 10px;
+      margin-top: 6px;
+      justify-content: center;
+    }
+    .btn {
+      background: rgba(255,255,255,0.02);
+      border: 0.5px solid rgba(255,255,255,0.04);
+      padding: 14px 16px;
+      border-radius: 80px;
+      font-weight: 500;
+      font-size: 15px;
+      color: rgba(255,255,255,0.75);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      background: rgba(20,20,26,0.4);
+      transition: all 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+      flex: 1 1 auto;
+      cursor: pointer;
+      letter-spacing: -0.1px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      font-feature-settings: "tnum";
+    }
+    .btn:active {
+      transform: scale(0.96);
+    }
+    .btn-primary {
+      background: rgba(255, 215, 80, 0.12);
+      border-color: rgba(255, 215, 80, 0.15);
+      color: #f5e6c4;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+    }
+    .btn-primary:active {
+      background: rgba(255, 215, 80, 0.18);
+    }
+    .btn-secondary {
+      background: rgba(255,255,255,0.02);
+    }
+
+    /* ----- badge collection (minimal) ----- */
+    .badge-collection {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 20px;
+      padding: 8px 14px;
+      background: rgba(255,255,255,0.01);
+      border-radius: 100px;
+      border: 0.5px solid rgba(255,255,255,0.02);
+      backdrop-filter: blur(4px);
+    }
+    .badge-slot {
+      width: 42px;
+      height: 42px;
+      background: rgba(255,255,255,0.02);
+      border-radius: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      border: 0.5px solid rgba(255,255,255,0.03);
+      color: rgba(255,255,255,0.08);
+      transition: all 0.3s ease;
+    }
+    .badge-slot.unlocked {
+      border-color: rgba(255, 215, 80, 0.2);
+      background: rgba(255, 215, 80, 0.04);
+      color: #f5d98a;
+      box-shadow: 0 0 30px rgba(255, 200, 60, 0.02);
+    }
+
+    /* ----- info row (minimal) ----- */
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 6px 4px;
+      color: rgba(255,255,255,0.2);
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.2px;
+    }
+    .story-badge {
+      background: rgba(255,255,255,0.01);
+      border-radius: 60px;
+      padding: 4px 16px 4px 14px;
+      border-left: 1px solid rgba(255,215,100,0.08);
+      color: rgba(255,255,255,0.25);
+    }
+    .reset-area {
+      display: flex;
+      justify-content: center;
+      margin-top: 4px;
+    }
+    .reset-btn {
+      background: transparent;
+      border: 0.5px solid rgba(255,255,255,0.02);
+      color: rgba(255,255,255,0.08);
+      padding: 4px 24px;
+      border-radius: 60px;
+      font-size: 11px;
+      cursor: pointer;
+      transition: 0.2s;
+      letter-spacing: 0.2px;
+    }
+    .reset-btn:hover {
+      color: rgba(255,255,255,0.2);
+      border-color: rgba(255,255,255,0.04);
+    }
+    .footnote {
+      color: rgba(255,255,255,0.06);
+      font-size: 10px;
+      text-align: center;
+      margin-top: 16px;
+      letter-spacing: 0.6px;
+      border-top: 0.5px solid rgba(255,255,255,0.02);
+      padding-top: 16px;
+      font-weight: 400;
+      text-transform: uppercase;
+    }
+
+    /* responsive */
+    @media (max-width: 430px) {
+      .phone-frame { padding: 14px 10px 20px; }
+      .ar-label { font-size: 17px; padding: 10px 24px; }
+      .landmark-3d { font-size: 74px; }
+    }
+  </style>
+</head>
+<body>
+<div class="phone-frame">
+  <div class="status-bar">
+    <span>Unseen Brunei</span>
+    <span>AR · 88%</span>
+  </div>
+
+  <div class="ar-viewport">
+    <div class="ar-canvas" id="arCanvas">
+      <div class="ar-scene" id="arScene">
+        <div class="landmark-3d" id="landmarkEmoji">🕌</div>
+        <div class="ar-label" id="landmarkName">Omar Ali Saifuddien</div>
+        <div class="badge-pulse" id="badgePulse">
+          <span class="badge-icon">🏅</span> +1 Badge
+        </div>
+        <div class="story-float" id="storyFloat">
+          <span id="storyHint">📖 1958 · Royal Mosque</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- District selector -->
+  <div class="district-selector" id="districtSelector">
+    <button class="district-btn active" data-district="brunei-muara">Brunei-Muara</button>
+    <button class="district-btn" data-district="temburong">Temburong</button>
+    <button class="district-btn" data-district="belait">Belait</button>
+    <button class="district-btn" data-district="tutong">Tutong</button>
+  </div>
+
+  <!-- Controls -->
+  <div class="controls">
+    <button class="btn btn-primary" id="scanBtn">📸 Scan AR</button>
+    <button class="btn btn-secondary" id="nextBtn">⏩ Next</button>
+  </div>
+
+  <!-- Badge collection -->
+  <div class="badge-collection" id="badgeCollection">
+    <div class="badge-slot" data-index="0">🔒</div>
+    <div class="badge-slot" data-index="1">🔒</div>
+    <div class="badge-slot" data-index="2">🔒</div>
+    <div class="badge-slot" data-index="3">🔒</div>
+    <div class="badge-slot" data-index="4">🔒</div>
+  </div>
+
+  <!-- Info & reset -->
+  <div class="info-row">
+    <span class="story-badge" id="progressText">🏅 0 / 5</span>
+    <span id="landmarkCounter">1 / 5</span>
+  </div>
+  <div class="reset-area">
+    <button class="reset-btn" id="resetProgressBtn">↺ reset</button>
+  </div>
+  <div class="footnote">Heritage at the heart · Technology in our hands</div>
+</div>
+
+<script>
+  (function() {
+    // ----- Landmarks (5) -----
+    const landmarks = [
+      { id: 0, name: "Omar Ali Saifuddien Mosque", emoji: "🕌", district: "brunei-muara", story: "1958 · Royal Mosque" },
+      { id: 1, name: "Kampong Ayer", emoji: "🏘️", district: "brunei-muara", story: "Venice of the East · 1000+ years" },
+      { id: 2, name: "Ulu Temburong Nat. Park", emoji: "🌳", district: "temburong", story: "Canopy walkway · rainforest" },
+      { id: 3, name: "Seria Oil Field", emoji: "🛢️", district: "belait", story: "Oil legacy · 1929" },
+      { id: 4, name: "Tutong River", emoji: "🌊", district: "tutong", story: "Mangrove ecosystem" }
+    ];
+
+    let currentIndex = 0;
+    let unlocked = [false, false, false, false, false];
+
+    // DOM
+    const emojiEl = document.getElementById('landmarkEmoji');
+    const nameEl = document.getElementById('landmarkName');
+    const storyEl = document.getElementById('storyHint');
+    const pulseEl = document.getElementById('badgePulse');
+    const progressEl = document.getElementById('progressText');
+    const counterEl = document.getElementById('landmarkCounter');
+    const slots = document.querySelectorAll('.badge-slot');
+    const districtBtns = document.querySelectorAll('.district-btn');
+    const scanBtn = document.getElementById('scanBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const resetBtn = document.getElementById('resetProgressBtn');
+    const canvas = document.getElementById('arCanvas');
+
+    function render(idx) {
+      const lm = landmarks[idx];
+      emojiEl.textContent = lm.emoji;
+      nameEl.textContent = lm.name;
+      storyEl.textContent = `📖 ${lm.story}`;
+      counterEl.textContent = `${idx+1} / ${landmarks.length}`;
+
+      districtBtns.forEach(b => b.classList.toggle('active', b.dataset.district === lm.district));
+
+      // update badges
+      slots.forEach((slot, i) => {
+        const ok = unlocked[i];
+        slot.textContent = ok ? '🏅' : '🔒';
+        slot.classList.toggle('unlocked', ok);
+      });
+
+      const count = unlocked.filter(v => v).length;
+      progressEl.textContent = `🏅 ${count} / ${landmarks.length}`;
+
+      if (unlocked[idx]) {
+        pulseEl.style.display = 'flex';
+        pulseEl.innerHTML = `<span class="badge-icon">🏅</span> Collected`;
+      } else {
+        pulseEl.style.display = 'none';
+      }
+
+      // subtle bg shift
+      const bg = {
+        'brunei-muara': 'radial-gradient(circle at 30% 30%, #23202e, #0d0b12)',
+        'temburong': 'radial-gradient(circle at 30% 30%, #1f2a1f, #0d120d)',
+        'belait': 'radial-gradient(circle at 30% 30%, #22222a, #0e0e14)',
+        'tutong': 'radial-gradient(circle at 30% 30%, #24221a, #12100c)'
+      };
+      canvas.style.background = bg[lm.district] || 'radial-gradient(circle at 30% 30%, #1f1c2a, #0d0b12)';
+    }
+
+    function scanAR() {
+      const idx = currentIndex;
+      if (unlocked[idx]) {
+        pulseEl.style.display = 'flex';
+        pulseEl.innerHTML = `<span class="badge-icon">✅</span> Already collected`;
+        setTimeout(() => {
+          if (unlocked[idx]) {
+            pulseEl.innerHTML = `<span class="badge-icon">🏅</span> Collected`;
+          } else {
+            pulseEl.style.display = 'none';
+          }
+        }, 1200);
+        return;
+      }
+      unlocked[idx] = true;
+      render(currentIndex);
+      pulseEl.style.display = 'flex';
+      pulseEl.innerHTML = `<span class="badge-icon">🏅</span> Unlocked!`;
+      canvas.style.boxShadow = 'inset 0 0 80px rgba(255, 200, 60, 0.04), 0 0 40px rgba(255, 200, 60, 0.02)';
+      setTimeout(() => {
+        canvas.style.boxShadow = 'inset 0 0 60px rgba(0,0,0,0.8)';
+      }, 600);
+    }
+
+    function nextLandmark() {
+      currentIndex = (currentIndex + 1) % landmarks.length;
+      render(currentIndex);
+      if (!unlocked[currentIndex]) pulseEl.style.display = 'none';
+      else {
+        pulseEl.style.display = 'flex';
+        pulseEl.innerHTML = `<span class="badge-icon">🏅</span> Collected`;
+      }
+    }
+
+    function filterDistrict(d) {
+      const found = landmarks.findIndex(l => l.district === d);
+      if (found !== -1) {
+        currentIndex = found;
+        render(currentIndex);
+        if (!unlocked[currentIndex]) pulseEl.style.display = 'none';
+        else {
+          pulseEl.style.display = 'flex';
+          pulseEl.innerHTML = `<span class="badge-icon">🏅</span> Collected`;
+        }
+      }
+    }
+
+    function resetAll() {
+      if (confirm('Reset all badges?')) {
+        unlocked = unlocked.map(() => false);
+        render(currentIndex);
+        pulseEl.style.display = 'none';
+        progressEl.textContent = `🏅 0 / ${landmarks.length}`;
+      }
+    }
+
+    // Events
+    scanBtn.addEventListener('click', scanAR);
+    nextBtn.addEventListener('click', nextLandmark);
+    resetBtn.addEventListener('click', resetAll);
+    canvas.addEventListener('click', scanAR);
+
+    districtBtns.forEach(btn => {
+      btn.addEventListener('click', () => filterDistrict(btn.dataset.district));
+    });
+
+    // init
+    render(0);
+    pulseEl.style.display = 'none';
+
+    // keyboard
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 's' || e.key === 'S') scanAR();
+      if (e.key === 'n' || e.key === 'N') nextLandmark();
+    });
+  })();
+</script>
+</body>
+</html>
